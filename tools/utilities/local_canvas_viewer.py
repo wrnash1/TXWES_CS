@@ -16,7 +16,10 @@ import re
 import urllib.parse
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
-BASE_DIR = "/home/wrnash1/Developer/TXWES_CS"
+from pathlib import Path
+
+# Dynamically resolve repository root (works on Windows, Linux, and macOS)
+BASE_DIR = str(Path(__file__).resolve().parent.parent.parent)
 
 # Markdown to HTML basic parser
 def md_to_html(md_text):
@@ -140,7 +143,7 @@ def get_all_courses():
             if mods:
                 code_match = re.search(r'([A-Z]{3,4}-[0-9]{4}[A-Z]?)', os.path.basename(root))
                 code = code_match.group(1) if code_match else os.path.basename(root).split('_')[0]
-                rel_path = os.path.relpath(root, BASE_DIR)
+                rel_path = os.path.relpath(root, BASE_DIR).replace('\\', '/')
                 courses.append({
                     "code": code,
                     "title": os.path.basename(root).replace('_', ' '),
@@ -605,7 +608,7 @@ class CanvasViewerHandler(BaseHTTPRequestHandler):
             for root, dirs, files in os.walk(mod_path):
                 for f in sorted(files):
                     if f.endswith('.md'):
-                        rel_item = os.path.relpath(os.path.join(root, f), course_path)
+                        rel_item = os.path.relpath(os.path.join(root, f), course_path).replace('\\', '/')
                         item_files.append((f, rel_item))
 
             html += f"""
