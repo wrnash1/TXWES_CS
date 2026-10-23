@@ -170,7 +170,11 @@ interface FastEthernet0/2   ! PC-Attacker port
 
 ---
 
-## Part 9 — Challenge Exercise
+## Part 9 — Challenge Exercise (Optional / Extra Credit Enrichment)
+
+> [!NOTE]
+> **Optional / Extra Credit Enrichment:** Part 9 is an optional advanced challenge exercise for students seeking CCNP/CCIE-level depth. It is **not required** for the standard 100-point lab deliverable (the preceding parts satisfy 100% of the grading rubric). Students who complete Part 9 will receive extra credit!
+
 
 ### Challenge 1: Reflexive ACL for Stateful Filtering
 1. On your lab router, create a named extended ACL called `OUTBOUND_TRAFFIC` that permits TCP and UDP traffic from the internal LAN (192.168.1.0/24) outbound, and uses the `reflect INTERNAL_SESSIONS` keyword to create a dynamic reflexive ACL.

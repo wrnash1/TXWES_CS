@@ -193,7 +193,11 @@ Repeat on BRANCH-B-R with router-id 3.3.3.3 and network 192.168.30.0.
 
 ---
 
-## Part 9 — Challenge Exercise
+## Part 9 — Challenge Exercise (Optional / Extra Credit Enrichment)
+
+> [!NOTE]
+> **Optional / Extra Credit Enrichment:** Part 9 is an optional advanced challenge exercise for students seeking CCNP/CCIE-level depth. It is **not required** for the standard 100-point lab deliverable (the preceding parts satisfy 100% of the grading rubric). Students who complete Part 9 will receive extra credit!
+
 
 ### Challenge 1: Convert Hub-and-Spoke to Partial Mesh with IKEv2
 Extend the existing topology by adding a direct GRE tunnel between BRANCH-A-R and BRANCH-B-R (bypassing HQ-R), converting the design from hub-and-spoke to partial mesh:

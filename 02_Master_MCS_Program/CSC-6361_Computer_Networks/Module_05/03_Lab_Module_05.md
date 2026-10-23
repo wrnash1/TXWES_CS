@@ -186,7 +186,11 @@ interface FastEthernet0/4   ! PC-Backup port
 
 ---
 
-## Part 9 — Challenge Exercise
+## Part 9 — Challenge Exercise (Optional / Extra Credit Enrichment)
+
+> [!NOTE]
+> **Optional / Extra Credit Enrichment:** Part 9 is an optional advanced challenge exercise for students seeking CCNP/CCIE-level depth. It is **not required** for the standard 100-point lab deliverable (the preceding parts satisfy 100% of the grading rubric). Students who complete Part 9 will receive extra credit!
+
 
 ### Challenge 1: GLBP Load Balancing Configuration
 1. Configure GLBP group 10 on a LAN interface shared between two routers. Set the virtual IP to 10.0.0.1/24 on both routers. Set the priority to 120 on Router A and 100 on Router B.

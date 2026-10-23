@@ -209,7 +209,11 @@ Repeat on DS2 with .2 addresses. Configure PC1 default gateway = 10.10.10.1, PC2
 
 ---
 
-## Part 9 — Challenge Exercise
+## Part 9 — Challenge Exercise (Optional / Extra Credit Enrichment)
+
+> [!NOTE]
+> **Optional / Extra Credit Enrichment:** Part 9 is an optional advanced challenge exercise for students seeking CCNP/CCIE-level depth. It is **not required** for the standard 100-point lab deliverable (the preceding parts satisfy 100% of the grading rubric). Students who complete Part 9 will receive extra credit!
+
 
 ### Challenge 1: MST Migration from Rapid PVST+
 Migrate your existing Rapid PVST+ configuration to MST while preserving the same traffic engineering (DS1 preferred for VLANs 10/20, DS2 preferred for VLANs 30/99):

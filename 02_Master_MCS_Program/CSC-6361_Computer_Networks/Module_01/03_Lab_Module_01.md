@@ -60,35 +60,61 @@ router ospf 1
 
 **Screenshot Checkpoint 2:** `show ip ospf neighbor` on all OSPF routers. `show ip ospf database summary` on R2 (should show the summary LSA from R3). `show ip route ospf` on R2.
 
-### Part 3: Configure EIGRP Named Mode (R4, R5, R6) (20 pts)
-Configure EIGRP Named Mode on R4, R5, and R6 in AS 100.
-- All EIGRP interfaces passive except those connecting to OSPF (R4's Gi0/0).
+### Part 3: Configure EIGRP Routing (R4, R5, R6) (20 pts)
+Configure EIGRP in Autonomous System 100 on R4, R5, and R6.
 - Set EIGRP router-IDs explicitly (4.4.4.4, 5.5.5.5, 6.6.6.6).
 - Advertise all connected networks including loopbacks.
+- Make all non-neighbor interfaces passive (e.g. loopbacks, client networks).
 
+> [!TIP]
+> **Packet Tracer Syntax (Classic EIGRP Mode):**  
+> Cisco Packet Tracer simulates classic Cisco IOS autonomous-system mode. Use standard `router eigrp 100`:
+```cisco
+! Example — R5 Configuration in Packet Tracer:
+enable
+configure terminal
+router eigrp 100
+ eigrp router-id 5.5.5.5
+ network 10.100.0.0 0.0.0.255
+ network 10.100.99.1 0.0.0.0
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+ no auto-summary
+ exit
 ```
-! Example — R5 EIGRP Named Mode:
-router eigrp ENTERPRISE-DOMAIN
- address-family ipv4 unicast autonomous-system 100
-  af-interface GigabitEthernet0/0
-   hello-interval 5
-   hold-time 15
-  exit-af-interface
-  topology base
-  exit-af-topology
-  network 10.100.0.0 0.0.0.255
-  network 10.100.99.0 0.0.0.255
-  eigrp router-id 5.5.5.5
- exit-address-family
-```
+*(Note for students with access to Cisco CML or physical IOS-XE hardware: EIGRP Named Mode `router eigrp ENTERPRISE-DOMAIN` is the modern CCNP syntax; however, Packet Tracer does not support the Named Mode CLI. Using classic `router eigrp 100` in Packet Tracer achieves the exact same routing protocol operation and is fully supported).*
 
 **Screenshot Checkpoint 3:** `show ip eigrp neighbors` on R4, R5, R6. `show ip eigrp topology` on R5 (verify Successors are established).
 
-### Part 4: Configure Mutual Redistribution with Loop Prevention (25 pts)
-On R4 (the redistribution router):
-1. Create route maps with tags for loop prevention (use tag 100 for OSPF-origin routes, tag 200 for EIGRP-origin routes).
-2. Redistribute EIGRP 100 into OSPF 1 using the route map.
-3. Redistribute OSPF 1 into EIGRP 100 using the route map.
+### Part 4: Configure Mutual Redistribution with Metric Translation (25 pts)
+On R4 (the redistribution router connecting OSPF Area 0 and EIGRP AS 100):
+1. **Redistribute EIGRP into OSPF:** Under OSPF process 1, redistribute EIGRP routes with the `subnets` keyword.
+2. **Redistribute OSPF into EIGRP:** Under EIGRP 100, redistribute OSPF routes using EIGRP's required 5 K-metric values (Bandwidth, Delay, Reliability, Load, MTU).
+
+[!TIP]
+**Packet Tracer Redistribution Commands (R4):**  
+In Packet Tracer, mutual redistribution is configured directly on R4 as follows:
+```cisco
+! 1. Redistribute EIGRP into OSPF:
+router ospf 1
+ redistribute eigrp 100 subnets
+
+! 2. Redistribute OSPF into EIGRP (requires composite K-metrics):
+router eigrp 100
+ redistribute ospf 1 metric 100000 10 255 1 1500
+ no auto-summary
+```
+*(Explanation: EIGRP considers routes from foreign protocols to have an infinite metric unless an explicit seed metric is specified. The parameters `100000 10 255 1 1500` set Bandwidth = 100 Mbps, Delay = 100 μs, Reliability = 255/255, Load = 1/255, and MTU = 1500).*
+
+**Optional Route-Map Implementation:** If you wish to practice route-maps or tag-based loop prevention in Packet Tracer, you can use:
+```cisco
+route-map OSPF_TO_EIGRP permit 10
+ set metric 100000 10 255 1 1500
+exit
+
+router eigrp 100
+ redistribute ospf 1 route-map OSPF_TO_EIGRP
+```
 
 **Screenshot Checkpoint 4:** `show ip route` on R1 (should see EIGRP loopback networks 10.100.99.0, 10.100.98.0 as External OSPF routes). `show ip route` on R5 (should see OSPF Area 1 loopback 10.1.99.1 and Area 0 loopback 10.0.99.1 as EIGRP external routes). Ping from R1 to 10.100.99.1 (R5 loopback) — must succeed.
 
@@ -127,7 +153,11 @@ Your PDF lab report must include:
 
 ---
 
-## Part 9 — Challenge Exercise
+## Part 9 — Challenge Exercise (Optional / Extra Credit Enrichment)
+
+[!NOTE]
+**Optional / Extra Credit Enrichment:** Part 9 is an optional advanced challenge exercise for students seeking CCNP/CCIE-level depth. It is **not required** for the standard 100-point lab deliverable (the preceding parts satisfy 100% of the grading rubric). Students who complete Part 9 will receive extra credit!
+
 
 ### Challenge 1: OSPF Type 7 to Type 5 LSA Translation
 Add a seventh router (R7) to your existing topology as an NSSA ASBR in a new Area 2. Connect R7 to R3 (the existing ABR), making R3 also an ABR for Area 2. Configure Area 2 as NSSA. On R7, redistribute a static route (192.0.2.0/24) into OSPF. Verify the following:
